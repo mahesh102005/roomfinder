@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.wd.roomfinderapp">
+
+    <!-- ✅ REQUIRED PERMISSIONS (MUST BE HERE) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RoomFinderApp"
+        tools:targetApi="31">
+
+        <!-- ✅ GOOGLE MAPS API KEY -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDLU_5A0Z7QhXGorGIEFmcVNvePLs6DwK0"/>
+
+        <!-- LAUNCHER -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- AUTH -->
+        <activity android:name=".room_owners_login"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <activity android:name=".room_owners_register"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <activity android:name=".room_seekers_login"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <activity android:name=".room_seekers_register"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <!-- OWNER -->
+        <activity android:name=".owner_home" />
+        <activity android:name=".owner_add" />
+        <activity android:name=".owner_list" />
+
+        <!-- SEEKER -->
+        <activity android:name=".seekers_home" />
+        <activity android:name=".seeker_search" />
+        <activity android:name=".seeker_room" />
+
+        <!-- LOCATION MAP -->
+        <activity
+            android:name=".location"
+            android:exported="false"/>
+
+    </application>
+
+</manifest>
